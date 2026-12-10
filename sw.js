@@ -1,5 +1,5 @@
 // sw.js — funciona sin conexión. Estrategia: red primero y, si falla, caché.
-const CACHE = 'gymlog-v2';
+const CACHE = 'gymlog-v3';
 
 const FILES = [
   './',
@@ -40,11 +40,12 @@ self.addEventListener('install', (event) => {
 async function precache() {
   const cache = await caches.open(CACHE);
   try {
-    await cache.addAll(FILES);
+    // cache: 'reload' = pedir al servidor, nunca a la caché HTTP del navegador
+    await cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' })));
   } catch {
     for (const file of FILES) {
       try {
-        await cache.add(file);
+        await cache.add(new Request(file, { cache: 'reload' }));
       } catch {
         /* se cacheará al pedirse */
       }
@@ -72,7 +73,10 @@ self.addEventListener('fetch', (event) => {
 async function networkFirst(request) {
   const cache = await caches.open(CACHE);
   try {
-    const response = await fetch(request);
+    // no-cache = preguntar siempre al servidor si hay versión nueva (si no la hay,
+    // responde "sin cambios" y es casi instantáneo). Sin esto, el iPhone usaba
+    // copias viejas de hasta 10 minutos que además se guardaban aquí.
+    const response = await fetch(request, { cache: 'no-cache' });
     if (response.ok) {
       cache.put(request, response.clone());
     }
