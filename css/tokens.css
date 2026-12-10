@@ -1,0 +1,131 @@
+/* =========================================================================
+   tokens.css — Sistema de diseño (estilo iOS 26/27, modo oscuro fijo)
+   Fuente de verdad. No cambies valores aquí sin cambiar DISENO.md.
+   Todos los demás CSS usan SOLO estas variables (nada de colores sueltos).
+   ========================================================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Fondos (systemBackground oscuro) ---- */
+  --bg: #000000;                 /* fondo de la app */
+  --bg-1: #1C1C1E;               /* tarjetas, grupos de lista, steppers */
+  --bg-2: #2C2C2E;               /* elemento sobre tarjeta, sheet elevado */
+  --bg-3: #3A3A3C;               /* pulsado sobre bg-2 */
+  --seg-thumb: #636366;          /* píldora seleccionada del control segmentado */
+
+  /* ---- Texto (labels) ---- */
+  --label: #FFFFFF;
+  --label-2: rgba(235, 235, 245, 0.60);
+  --label-3: rgba(235, 235, 245, 0.30);
+  --label-4: rgba(235, 235, 245, 0.18);
+
+  /* ---- Separadores y rellenos ---- */
+  --separator: rgba(84, 84, 88, 0.65);
+  --fill-1: rgba(120, 120, 128, 0.36);
+  --fill-2: rgba(120, 120, 128, 0.32);
+  --fill-3: rgba(118, 118, 128, 0.24);
+  --fill-4: rgba(116, 116, 128, 0.18);
+
+  /* ---- Colores del sistema (oscuro) ---- */
+  --green: #30D158;              /* sube / se mantiene, guardado */
+  --red: #FF453A;                /* baja, destructivo */
+  --orange: #FF9F0A;             /* racha (fuego) */
+  --yellow: #FFD60A;
+  --blue: #0A84FF;               /* enlaces de texto en listas */
+  --pink: #FF375F;
+  --cyan: #64D2FF;
+  --purple: #BF5AF2;
+
+  /* Tinte de la app: blanco (acciones principales = píldora blanca) */
+  --tint: #FFFFFF;
+  --on-tint: #000000;
+
+  /* Color de cada rutina (identidad, nunca significado) */
+  --routine-pecho: var(--cyan);
+  --routine-espalda: var(--green);
+  --routine-pierna: var(--orange);
+
+  /* ---- Tipografía ---- */
+  --font: -apple-system, BlinkMacSystemFont, system-ui, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  /* Escala Dynamic Type (tamaño por defecto "Large"): size / line-height / tracking */
+  --t-largetitle: 700 34px/41px var(--font);   --tr-largetitle: 0.37px;
+  --t-title1:     700 28px/34px var(--font);   --tr-title1: 0.36px;
+  --t-title2:     700 22px/28px var(--font);   --tr-title2: 0.35px;
+  --t-title3:     600 20px/25px var(--font);   --tr-title3: 0.38px;
+  --t-headline:   600 17px/22px var(--font);   --tr-headline: -0.41px;
+  --t-body:       400 17px/22px var(--font);   --tr-body: -0.41px;
+  --t-callout:    400 16px/21px var(--font);   --tr-callout: -0.32px;
+  --t-subhead:    400 15px/20px var(--font);   --tr-subhead: -0.24px;
+  --t-footnote:   400 13px/18px var(--font);   --tr-footnote: -0.08px;
+  --t-caption1:   400 12px/16px var(--font);   --tr-caption1: 0px;
+  --t-caption2:   400 11px/13px var(--font);   --tr-caption2: 0.06px;
+
+  /* Números grandes (steppers, racha): redondeada + cifras tabulares */
+  --t-hero:       700 56px/60px var(--font-rounded);   /* valor del stepper grande */
+  --t-hero-unit:  600 20px/24px var(--font-rounded);   /* "kg" junto al valor */
+  --t-chart-value: 700 28px/34px var(--font);          /* cabecera de la gráfica */
+
+  /* ---- Espaciado (rejilla de 4/8 px) ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --page-x: 16px;                /* margen lateral de toda la app */
+  --tap: 44px;                   /* área táctil mínima */
+
+  /* ---- Radios (esquinas continuas aproximadas) ---- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-group: 22px;               /* grupos de lista inset (iOS 26) */
+  --r-card: 28px;                /* tarjetas de rutina, steppers grandes */
+  --r-sheet: 34px;               /* esquinas superiores del sheet */
+  --r-pill: 999px;
+
+  /* ---- Material Liquid Glass (aproximación CSS) ---- */
+  --glass-bg: rgba(48, 48, 52, 0.52);
+  --glass-bg-pressed: rgba(72, 72, 78, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --glass-blur: blur(20px) saturate(180%);
+  --bar-bg: rgba(0, 0, 0, 0.72);  /* fondo de barra de navegación al hacer scroll */
+
+  /* ---- Movimiento ---- */
+  /* Curva de navegación/sheets de iOS */
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Muelles calculados (respuesta/amortiguación tipo SwiftUI) */
+  --spring-snappy: linear(0, 0.028, 0.097, 0.189, 0.292, 0.397, 0.498, 0.59, 0.673, 0.744, 0.805, 0.855, 0.896, 0.928, 0.953, 0.972, 0.986, 0.996, 1.003, 1.007, 1.01, 1.011, 1.011, 1.011, 1.01, 1.009, 1.008, 1.006, 1.005, 1.004, 1.003, 1.003, 1);
+  --spring-bouncy: linear(0, 0.039, 0.135, 0.263, 0.401, 0.538, 0.662, 0.769, 0.858, 0.927, 0.978, 1.014, 1.037, 1.049, 1.054, 1.053, 1.049, 1.042, 1.035, 1.027, 1.02, 1.014, 1.009, 1.005, 1.002, 1, 0.998, 0.997, 0.997, 0.997, 0.997, 0.998, 1);
+  --dur-press: 120ms;            /* encoger al pulsar */
+  --dur-release: 420ms;          /* volver con muelle */
+  --dur-fast: 200ms;             /* fundidos, cambios de color */
+  --dur-snappy: 540ms;           /* duración que corresponde a --spring-snappy */
+  --dur-bouncy: 760ms;           /* duración que corresponde a --spring-bouncy */
+  --dur-nav: 500ms;              /* push/pop de pantallas */
+  --press-scale: 0.96;
+
+  /* ---- Gráfica (estilo Bolsa) ---- */
+  --chart-up: var(--green);
+  --chart-down: var(--red);
+  --chart-grid: rgba(255, 255, 255, 0.10);
+  --chart-axis-label: rgba(235, 235, 245, 0.55);
+  --chart-cursor: rgba(255, 255, 255, 0.55);
+  --chart-dim-line: rgba(235, 235, 245, 0.25);
+  --chart-range-active: rgba(255, 255, 255, 0.16);
+}
+
+/* Las curvas linear() necesitan Safari 17.2+. Respaldo para navegadores viejos. */
+@supports not (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring-snappy: cubic-bezier(0.2, 0.9, 0.25, 1.02);
+    --spring-bouncy: cubic-bezier(0.2, 1.25, 0.35, 1);
+  }
+}

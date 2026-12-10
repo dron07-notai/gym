@@ -1,0 +1,59 @@
+.streak-pill { display:flex; align-items:center; gap:6px; height:44px; padding:0 14px 0 12px; border-radius:var(--r-pill); color:var(--orange); background:var(--glass-bg); border:.5px solid var(--glass-border); box-shadow:var(--glass-highlight),var(--glass-shadow); -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur); }
+.streak-pill.is-zero { color:var(--label-3); }
+.streak-num { font:700 17px/22px var(--font-rounded); color:var(--label); font-variant-numeric:tabular-nums; }
+.routine-list { display:flex; flex-direction:column; gap:var(--s-3); padding:0 var(--page-x); }
+.routine-card { position:relative; display:flex; align-items:center; gap:var(--s-4); width:100%; min-height:116px; padding:var(--s-5); border-radius:var(--r-card); text-align:left; overflow:hidden; background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--accent) 24%,transparent) 0%,transparent 58%),var(--bg-1); transition:opacity var(--dur-fast) ease,transform var(--dur-release) var(--spring-bouncy); }
+.routine-card.is-dim { opacity:.45; }
+.rc-text { flex:1; min-width:0; display:flex; flex-direction:column; gap:var(--s-1); }
+.rc-title { font:var(--t-title2); letter-spacing:var(--tr-title2); }
+.rc-subtitle { font:var(--t-subhead); letter-spacing:var(--tr-subhead); color:var(--label-2); font-variant-numeric:tabular-nums; }
+.rc-progress { height:4px; margin-top:var(--s-2); border-radius:2px; background:var(--fill-3); overflow:hidden; }
+.rc-progress-bar { height:100%; border-radius:2px; background:var(--accent); transition:width var(--dur-snappy) var(--spring-snappy); }
+.streak-sheet { display:flex; flex-direction:column; align-items:center; gap:var(--s-5); padding:0 var(--s-6) var(--s-4); text-align:center; }
+.streak-hero { display:flex; flex-direction:column; align-items:center; gap:var(--s-1); color:var(--orange); }
+.streak-hero.is-zero { color:var(--label-3); }
+.streak-hero-num { font:var(--t-hero); color:var(--label); font-variant-numeric:tabular-nums; }
+.streak-hero-label { font:var(--t-subhead); letter-spacing:var(--tr-subhead); color:var(--label-2); }
+.week-strip { display:grid; grid-template-columns:repeat(7,36px); gap:var(--s-2); }
+.week-day { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.week-day-initial { font:600 12px/16px var(--font); color:var(--label-2); }
+.week-day.is-today .week-day-initial { color:var(--label); }
+.week-day-dot { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--fill-3); color:var(--on-tint); }
+.week-day.is-today .week-day-dot { outline:2px solid var(--label-3); outline-offset:2px; }
+.week-day.is-done .week-day-dot { background:var(--orange); }
+.week-progress { font:var(--t-headline); letter-spacing:var(--tr-headline); }
+.streak-rule { max-width:300px; font:var(--t-footnote); letter-spacing:var(--tr-footnote); color:var(--label-2); }
+.ex-pager { position:relative; touch-action:pan-y; }
+.ex-page { padding:0 var(--page-x); }
+.ex-page.is-leaving { position:absolute; top:0; left:0; right:0; pointer-events:none; }
+.ex-meta { display:flex; flex-direction:column; align-items:center; gap:var(--s-2); min-height:48px; padding:var(--s-1) 0 var(--s-4); text-align:center; }
+.ex-last { font:var(--t-subhead); letter-spacing:var(--tr-subhead); color:var(--label-2); font-variant-numeric:tabular-nums; }
+.ex-saved-today { display:flex; align-items:center; gap:6px; font:600 13px/18px var(--font); color:var(--green); }
+.ex-suggest { display:flex; align-items:center; gap:var(--s-2); min-height:36px; padding:6px 14px; border-radius:var(--r-pill); background:color-mix(in srgb,var(--green) 16%,transparent); color:var(--green); font:600 15px/20px var(--font); letter-spacing:var(--tr-subhead); }
+.ex-stagnant { font:var(--t-footnote); letter-spacing:var(--tr-footnote); color:var(--label-3); }
+.ex-controls { display:flex; flex-direction:column; gap:var(--s-3); }
+.pill-btn.ex-save { margin-top:var(--s-4); transition:background var(--dur-fast) ease,color var(--dur-fast) ease,transform var(--dur-release) var(--spring-bouncy); }
+.pill-btn.ex-save.is-saved { background:var(--green); color:var(--on-tint); opacity:1; }
+.ex-chart { margin-top:var(--s-8); }
+.finish-hero { display:flex; flex-direction:column; align-items:center; gap:var(--s-1); padding:var(--s-2) var(--page-x) var(--s-6); text-align:center; }
+.finish-ring { position:relative; width:96px; height:96px; margin-bottom:var(--s-3); color:var(--accent); }
+.finish-ring > svg { width:96px; height:96px; transform:rotate(-90deg); }
+.finish-ring-track { fill:none; stroke:var(--fill-3); stroke-width:10; }
+.finish-ring-progress { fill:none; stroke:currentColor; stroke-width:10; stroke-linecap:round; }
+.finish-ring-center { position:absolute; inset:0; display:grid; place-items:center; font:700 22px/1 var(--font-rounded); color:var(--label); font-variant-numeric:tabular-nums; }
+.finish-title { font:var(--t-title1); letter-spacing:var(--tr-title1); }
+.finish-subtitle { font:var(--t-subhead); letter-spacing:var(--tr-subhead); color:var(--label-2); }
+.finish-actions { padding:0 var(--page-x); }
+.leading-done { color:var(--green); }
+.leading-pending { color:var(--label-3); }
+
+/* Recuadro de nota bajo la gráfica: sin título, como una tarjeta más.
+   Vacío se ve tenue; al escribir se ilumina un poco (como Notas de iOS). */
+.ex-note { display: block; margin: var(--s-6) 0 var(--s-8); padding: 14px var(--s-4); border-radius: var(--r-group); background: var(--bg-1); box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.06); cursor: text; transition: background var(--dur-fast) ease, box-shadow var(--dur-fast) ease; }
+.ex-note:focus-within { background: var(--bg-2); box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12); }
+.ex-note-field { display: block; width: 100%; min-height: 22px; padding: 0; border: 0; resize: none; overflow: hidden; background: transparent; font: var(--t-body); letter-spacing: var(--tr-body); line-height: 22px; color: var(--label); caret-color: var(--label); }
+.ex-note-field::placeholder { color: var(--label-3); }
+.ex-note-field:focus, .ex-note-field:focus-visible { outline: none; }
+
+/* Inicio sin título: la fecha encabeza la lista de rutinas. */
+.home-date { padding: var(--s-2) var(--page-x) var(--s-3); }
