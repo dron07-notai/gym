@@ -1,5 +1,5 @@
 // sw.js — funciona sin conexión. Estrategia: red primero y, si falla, caché.
-const CACHE = 'gymlog-v1';
+const CACHE = 'gymlog-v2';
 
 const FILES = [
   './',
@@ -30,7 +30,6 @@ const FILES = [
   'icons/icon-180.png',
   'icons/icon-192.png',
   'icons/icon-512.png',
-  'icons/icon.svg',
 ];
 
 self.addEventListener('install', (event) => {
