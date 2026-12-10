@@ -46,6 +46,16 @@ export function setExerciseNote(s, id, text) {
 
 export function updateExercise(s, id, patch) { const e = getExercise(s, id); if (!e) throw new Error('Ejercicio no encontrado.'); const name = 'name' in patch ? String(patch.name ?? '').trim() : e.name; if (!name) throw new Error('Escribe un nombre.'); if ('routineId' in patch && !getRoutine(s, patch.routineId)) throw new Error('Rutina no válida.'); e.name = name; if ('step' in patch) e.step = CONFIG.KG_STEPS.includes(patch.step) ? patch.step : 2.5; if ('repCap' in patch) e.repCap = cap(patch.repCap); if ('routineId' in patch && patch.routineId !== e.routineId) { const old = e.routineId; e.routineId = patch.routineId; e.order = maxOrder(s, e.routineId, e) + 1; renumber(s, old); renumber(s, e.routineId); } return s; }
 /** Cambia el archivo de un ejercicio. */
+/** Elimina un ejercicio y todo su historial. No se puede deshacer. */
+export function deleteExercise(s, id) {
+  const e = getExercise(s, id);
+  if (!e) throw new Error('Ejercicio no encontrado.');
+  s.exercises = s.exercises.filter((x) => x.id !== id);
+  s.logs = s.logs.filter((l) => l.exerciseId !== id);
+  renumber(s, e.routineId);
+  return s;
+}
+
 export function setArchived(s, id, archived) { const e = getExercise(s, id); if (!e) throw new Error('Ejercicio no encontrado.'); const was = e.archived; e.archived = !!archived; if (was && !e.archived) e.order = maxOrder(s, e.routineId, e) + 1; renumber(s, e.routineId); return s; }
 /** Reordena los ejercicios. */
 export function reorderExercises(s, r, ids) { const active = routineExercises(s, r), map = new Map(active.map(e => [e.id, e])), ordered = []; for (const id of ids) if (map.has(id)) { ordered.push(map.get(id)); map.delete(id); } ordered.push(...active.filter(e => map.has(e.id))); ordered.push(...s.exercises.filter(e => e.routineId === r && e.archived).sort((a, b) => a.order - b.order)); ordered.forEach((e, i) => { e.order = i; }); return s; }

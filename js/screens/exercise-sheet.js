@@ -1,4 +1,4 @@
-import { CONFIG, getExercise, addExercise, updateExercise, setArchived } from '../logic.js';
+import { CONFIG, getExercise, addExercise, updateExercise, setArchived, deleteExercise } from '../logic.js';
 import { formatNumber } from '../util.js';
 import { h, listGroup, listRow, segmented, compactStepper, presentSheet, alertDialog, toast } from '../ui.js';
 
@@ -30,12 +30,27 @@ export function openExerciseSheet(app, { exerciseId, routineId, onDone }) {
       toast(err.message, { icon: 'x' });
     }
   }
+  async function onDelete() {
+    const count = app.state.logs.filter((l) => l.exerciseId === exerciseId).length;
+    const history = count === 0 ? 'No tiene registros.' : count === 1 ? 'Se borrará también su registro.' : `Se borrarán también sus ${count} registros.`;
+    const i = await alertDialog({ title: '¿Eliminar este ejercicio?', message: `${history} No se puede deshacer. Si solo quieres quitarlo de la rutina, archívalo.`, actions: [{ text: 'Cancelar', style: 'cancel' }, { text: 'Eliminar', style: 'destructive' }] });
+    if (i !== 1) return;
+    try {
+      deleteExercise(app.state, exerciseId);
+      app.commit();
+      await sheet.close();
+      onDone?.();
+      toast('Ejercicio eliminado');
+    } catch (err) {
+      toast(err.message, { icon: 'x' });
+    }
+  }
   const content = h('div', { class: 'exercise-form' },
     listGroup({ header: 'Nombre', rows: [h('div', { class: 'row' }, input)] }),
     listGroup({ header: 'Rutina', rows: [h('div', { class: 'row row-control' }, routineControl.el)] }),
     listGroup({ header: 'Paso de peso', footer: 'Lo que suma o resta cada toque de + y − en el peso.', rows: [h('div', { class: 'row row-control' }, stepControl.el)] }),
     listGroup({ header: 'Aviso de subir peso', footer: 'Al llegar a estas repeticiones te sugeriremos subir un paso de peso.', rows: [listRow({ title: 'Repeticiones', trailing: capControl.el })] }),
-    !isNew && listGroup({ rows: [listRow({ title: initial.archived ? 'Desarchivar ejercicio' : 'Archivar ejercicio', tone: initial.archived ? 'tint' : 'destructive', onTap: onArchiveToggle })] }));
+    !isNew && listGroup({ rows: [listRow({ title: initial.archived ? 'Desarchivar ejercicio' : 'Archivar ejercicio', tone: initial.archived ? 'tint' : 'destructive', onTap: onArchiveToggle }), listRow({ title: 'Eliminar ejercicio', tone: 'destructive', onTap: onDelete })] }));
   const sheet = presentSheet({ title: isNew ? 'Nuevo ejercicio' : 'Editar ejercicio', confirmText: 'Guardar', content, onConfirm: () => {
     const name = input.value.trim();
     if (!name) {
