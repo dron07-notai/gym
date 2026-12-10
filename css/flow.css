@@ -57,6 +57,3 @@
 
 /* Inicio sin título: la fecha encabeza la lista de rutinas. */
 .home-date { padding: var(--s-2) var(--page-x) var(--s-3); }
-
-/* Racha: mismo botón nítido que Ajustes (ver base.css). */
-.streak-pill { background: rgba(38, 38, 41, 0.96); border: 0.5px solid rgba(255, 255, 255, 0.12); box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.14); -webkit-backdrop-filter: none; backdrop-filter: none; }
