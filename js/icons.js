@@ -42,8 +42,9 @@ const ICONS = {
   play: [
     path('M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z', FILLED),
   ],
-  share: [path('M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7')],
-  import: [path('M12 15V3M8 11l4 4 4-4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7')],
+  // Exportar e importar: misma caja abierta y misma flecha; solo cambia la punta.
+  share: [path('M8.5 9.5H7a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7.5a2 2 0 0 0-2-2h-1.5'), path('M12 3v11.5M8.75 6.25 12 3l3.25 3.25')],
+  import: [path('M8.5 9.5H7a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7.5a2 2 0 0 0-2-2h-1.5'), path('M12 3v11.5M8.75 11.25 12 14.5l3.25-3.25')],
   calendar: [
     { tag: 'rect', attrs: { x: 3, y: 4.5, width: 18, height: 16.5, rx: 3 } },
     path('M3 10h18M8 2.5v4M16 2.5v4'),
