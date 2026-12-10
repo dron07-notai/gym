@@ -163,3 +163,16 @@ input, select, textarea { font: inherit; color: inherit; }
 @media (prefers-reduced-transparency: reduce) {
   .nav-bar::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, 0.92); }
 }
+
+/* Botones redondos de arriba (Ajustes, racha, flechas): nítidos.
+   En Safari del iPhone el desenfoque de fondo + la sombra grande dejaban el
+   borde difuminado. Ahora: relleno gris casi opaco, borde fino y un brillo
+   arriba, sin desenfoque ni sombra exterior. */
+.glass-btn, .glass-capsule, .streak-pill {
+  background: rgba(38, 38, 41, 0.96);
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.glass-capsule .glass-btn { background: transparent; border: 0; box-shadow: none; }
