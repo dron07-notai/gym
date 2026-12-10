@@ -149,3 +149,17 @@ input, select, textarea { font: inherit; color: inherit; }
 .bs-value { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; column-gap: var(--s-1); width: 100%; }
 .bs-value::before { content: ''; }
 .bs-unit { justify-self: start; }
+
+/* Borde de desplazamiento estilo iOS 26: lo que pasa por debajo de la barra
+   se desenfoca y se funde hacia abajo (desenfoque progresivo, no solo oscurecer). */
+.nav-bar::before {
+  inset: 0 0 -28px 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav-bar::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, 0.92); }
+}
